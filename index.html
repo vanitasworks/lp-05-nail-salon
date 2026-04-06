@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nail Studio FLEUR | 表参道のネイルサロン</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --pink: #e91e8c;
+      --pink-light: #f8b4d9;
+      --pink-pale: #fdf2f8;
+      --nude: #f9f0e8;
+      --text: #2d1b2e;
+      --gray: #888;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; color: var(--text); background: white; line-height: 1.8; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 56px; background: rgba(255,255,255,0.97);
+      box-shadow: 0 1px 0 #f3e8f4;
+    }
+    .nav-logo { font-size: 1.3rem; letter-spacing: 0.3em; color: var(--text); text-decoration: none; }
+    .nav-logo em { color: var(--pink); font-style: normal; }
+    .nav-reserve { background: var(--pink); color: white; padding: 10px 24px; text-decoration: none; border-radius: 40px; font-size: 0.8rem; letter-spacing: 0.1em; transition: opacity 0.3s; font-family: sans-serif; }
+    .nav-reserve:hover { opacity: 0.85; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 70px; background: var(--pink-pale);
+    }
+    .hero-content { display: flex; flex-direction: column; justify-content: center; padding: 80px 64px; }
+    .hero-tag { display: inline-block; font-family: sans-serif; font-size: 0.7rem; letter-spacing: 0.4em; color: var(--pink); margin-bottom: 24px; }
+    .hero-title { font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.5; margin-bottom: 32px; font-weight: 400; }
+    .hero-title strong { font-weight: 700; color: var(--pink); }
+    .hero-desc { color: var(--gray); font-size: 0.95rem; line-height: 2.2; margin-bottom: 48px; }
+    .btn-pink { display: inline-flex; align-items: center; gap: 12px; padding: 16px 36px; background: var(--pink); color: white; text-decoration: none; border-radius: 40px; font-family: sans-serif; font-size: 0.85rem; transition: all 0.3s; box-shadow: 0 4px 20px rgba(233,30,140,0.25); }
+    .btn-pink:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(233,30,140,0.3); }
+    .hero-image { background: linear-gradient(135deg, #fdf2f8 0%, #f8b4d9 100%); display: flex; align-items: center; justify-content: center; font-size: 10rem; position: relative; overflow: hidden; }
+    .hero-image::after { content: '💅'; position: absolute; bottom: 40px; right: 40px; font-size: 3rem; opacity: 0.3; }
+
+    /* CONCEPT */
+    .concept { padding: 100px 64px; background: var(--text); color: white; text-align: center; }
+    .concept-en { font-family: sans-serif; font-size: 0.7rem; letter-spacing: 0.5em; color: var(--pink-light); display: block; margin-bottom: 24px; }
+    .concept-title { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 400; margin-bottom: 40px; line-height: 1.7; }
+    .concept-body { max-width: 560px; margin: 0 auto; color: rgba(255,255,255,0.65); font-size: 0.95rem; line-height: 2.4; }
+
+    /* GALLERY */
+    .gallery { padding: 100px 64px; background: white; }
+    .gallery-head { text-align: center; margin-bottom: 64px; }
+    .gallery-en { font-family: sans-serif; font-size: 0.7rem; letter-spacing: 0.5em; color: var(--pink); display: block; margin-bottom: 16px; }
+    .gallery-title { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 400; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 960px; margin: 0 auto; }
+    .gallery-item { aspect-ratio: 1; background: var(--pink-pale); display: flex; align-items: center; justify-content: center; font-size: 3rem; border-radius: 8px; transition: transform 0.3s; cursor: pointer; }
+    .gallery-item:hover { transform: scale(1.03); }
+    .gallery-item.wide { grid-column: span 2; }
+
+    /* MENU */
+    .menu { padding: 100px 64px; background: var(--nude); }
+    .menu-head { text-align: center; margin-bottom: 64px; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; max-width: 800px; margin: 0 auto; }
+    .menu-item { background: white; padding: 40px 36px; display: flex; justify-content: space-between; align-items: center; transition: background 0.3s; }
+    .menu-item:hover { background: var(--pink-pale); }
+    .menu-name { font-size: 1rem; margin-bottom: 6px; }
+    .menu-note { font-size: 0.78rem; color: var(--gray); font-family: sans-serif; }
+    .menu-price { font-family: sans-serif; font-size: 1.2rem; color: var(--pink); font-weight: 300; white-space: nowrap; margin-left: 16px; }
+
+    /* STAFF */
+    .staff { padding: 100px 64px; background: white; }
+    .staff-head { text-align: center; margin-bottom: 64px; }
+    .staff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 900px; margin: 0 auto; }
+    .staff-card { text-align: center; }
+    .staff-photo { width: 160px; height: 160px; border-radius: 50%; background: var(--pink-pale); margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .staff-role { font-family: sans-serif; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--pink); margin-bottom: 8px; }
+    .staff-name { font-size: 1.1rem; margin-bottom: 12px; }
+    .staff-desc { font-size: 0.82rem; color: var(--gray); line-height: 1.8; }
+
+    /* ACCESS */
+    .access { padding: 100px 64px; background: var(--pink-pale); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; max-width: 1100px; margin: 0 auto; }
+    .access-en { font-family: sans-serif; font-size: 0.7rem; letter-spacing: 0.5em; color: var(--pink); margin-bottom: 16px; display: block; }
+    .access-title { font-size: 2rem; font-weight: 400; margin-bottom: 40px; }
+    .access-table { width: 100%; border-collapse: collapse; }
+    .access-table tr { border-bottom: 1px solid #f0e0f0; }
+    .access-table th { text-align: left; padding: 14px 0; font-family: sans-serif; font-size: 0.72rem; letter-spacing: 0.2em; color: var(--pink); font-weight: 400; width: 30%; }
+    .access-table td { padding: 14px 0; font-size: 0.88rem; }
+    .map-box { background: white; height: 280px; display: flex; align-items: center; justify-content: center; color: var(--gray); font-family: sans-serif; font-size: 0.8rem; border-radius: 8px; }
+
+    /* CTA */
+    .cta { padding: 100px 64px; background: var(--pink); color: white; text-align: center; }
+    .cta-title { font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 400; margin-bottom: 16px; }
+    .cta-sub { opacity: 0.85; margin-bottom: 48px; }
+    .btn-white { display: inline-flex; align-items: center; gap: 12px; padding: 18px 48px; background: white; color: var(--pink); text-decoration: none; border-radius: 40px; font-family: sans-serif; font-size: 1rem; font-weight: 700; transition: all 0.3s; box-shadow: 0 4px 30px rgba(0,0,0,0.15); }
+    .btn-white:hover { transform: translateY(-3px); }
+
+    footer { background: var(--text); color: rgba(255,255,255,0.4); text-align: center; padding: 32px; font-family: sans-serif; font-size: 0.78rem; letter-spacing: 0.1em; }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-content { padding: 48px 24px; }
+      .hero-image { height: 280px; font-size: 6rem; }
+      .concept, .gallery, .menu, .staff, .cta { padding: 70px 24px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.wide { grid-column: span 1; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .staff-grid { grid-template-columns: 1fr; }
+      .access { grid-template-columns: 1fr; padding: 70px 24px; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="nav-logo">Nail Studio <em>FLEUR</em></a>
+    <a href="#cta" class="nav-reserve">ご予約はこちら</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">NAIL STUDIO FLEUR / OMOTESANDO</span>
+      <h1 class="hero-title">指先から、<br><strong>美しくなる。</strong></h1>
+      <p class="hero-desc">表参道の隠れ家ネイルサロン。<br>トレンドと本質を融合させた、<br>あなただけのネイルデザインをご提案します。</p>
+      <a href="#cta" class="btn-pink">💅 ご予約はこちら</a>
+    </div>
+    <div class="hero-image">💅</div>
+  </section>
+
+  <section class="concept">
+    <span class="concept-en">CONCEPT</span>
+    <h2 class="concept-title">「なりたい自分」を<br>指先で表現する</h2>
+    <p class="concept-body">
+      FLEURでは、お客様一人ひとりのスタイルや生活スタイルをヒアリングし<br>
+      「その人らしさ」を引き出すデザインをご提案します。<br><br>
+      パリのエッセンスと日本の繊細さを組み合わせた、<br>
+      上品で長持ちするネイルをお届けします。
+    </p>
+  </section>
+
+  <section class="gallery">
+    <div class="gallery-head">
+      <span class="gallery-en">GALLERY</span>
+      <h2 class="gallery-title">デザインギャラリー</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item wide">🌸</div>
+      <div class="gallery-item">✨</div>
+      <div class="gallery-item">🌷</div>
+      <div class="gallery-item">🦋</div>
+      <div class="gallery-item">💎</div>
+      <div class="gallery-item wide">🌺</div>
+    </div>
+  </section>
+
+  <section class="menu">
+    <div class="menu-head">
+      <span class="gallery-en">MENU</span>
+      <h2 class="gallery-title">メニュー</h2>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item">
+        <div><div class="menu-name">ワンカラー</div><div class="menu-note">手 / 約60分</div></div>
+        <div class="menu-price">¥5,500</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-name">フレンチ / グラデーション</div><div class="menu-note">手 / 約70分</div></div>
+        <div class="menu-price">¥7,700</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-name">デザインネイル</div><div class="menu-note">手 / 約90分〜</div></div>
+        <div class="menu-price">¥9,900〜</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-name">ネイルアート（1本）</div><div class="menu-note">追加オプション</div></div>
+        <div class="menu-price">¥330〜</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-name">フットネイル</div><div class="menu-note">足 / 約60分</div></div>
+        <div class="menu-price">¥6,600〜</div>
+      </div>
+      <div class="menu-item">
+        <div><div class="menu-name">ブライダルネイル</div><div class="menu-note">要相談</div></div>
+        <div class="menu-price">¥22,000〜</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="staff">
+    <div class="staff-head">
+      <span class="gallery-en">NAIL ARTIST</span>
+      <h2 class="gallery-title">ネイリスト紹介</h2>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card">
+        <div class="staff-photo">👩</div>
+        <div class="staff-role">DIRECTOR</div>
+        <div class="staff-name">花田 さくら</div>
+        <p class="staff-desc">JNECネイリスト技能検定1級。パリ研修で培ったフレンチスタイルが得意。</p>
+      </div>
+      <div class="staff-card">
+        <div class="staff-photo">👩</div>
+        <div class="staff-role">SENIOR ARTIST</div>
+        <div class="staff-name">中村 ゆい</div>
+        <p class="staff-desc">立体アートとストーンワークが得意。トレンドを押さえた提案力が人気。</p>
+      </div>
+      <div class="staff-card">
+        <div class="staff-photo">👩</div>
+        <div class="staff-role">NAIL ARTIST</div>
+        <div class="staff-name">小林 まい</div>
+        <p class="staff-desc">大人かわいいデザインが得意。ブライダルネイルの実績多数。</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="background:var(--pink-pale);padding:100px 64px;">
+    <div class="access" style="padding:0;margin:0 auto;">
+      <div>
+        <span class="access-en">ACCESS</span>
+        <h2 class="access-title">アクセス</h2>
+        <table class="access-table">
+          <tr><th>NAME</th><td>Nail Studio FLEUR</td></tr>
+          <tr><th>ADDRESS</th><td>東京都港区南青山5-1-2</td></tr>
+          <tr><th>TEL</th><td>03-XXXX-XXXX</td></tr>
+          <tr><th>OPEN</th><td>10:00 〜 20:00（最終受付 18:00）</td></tr>
+          <tr><th>CLOSE</th><td>毎週火曜日</td></tr>
+          <tr><th>ACCESS</th><td>東京メトロ表参道駅 A5出口 徒歩3分</td></tr>
+        </table>
+      </div>
+      <div class="map-box">[ MAP ]</div>
+    </div>
+  </div>
+
+  <section class="cta" id="cta">
+    <h2 class="cta-title">あなたの指先を、もっと美しく</h2>
+    <p class="cta-sub">初回限定 20%OFF キャンペーン実施中</p>
+    <a href="#" class="btn-white">💅 WEB予約はこちら</a>
+  </section>
+
+  <footer><p>© 2024 Nail Studio FLEUR. ALL RIGHTS RESERVED.</p></footer>
+</body>
+</html>
